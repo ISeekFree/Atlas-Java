@@ -3,7 +3,7 @@
 Spring Boot 4.x SDK for WebMVC services. It provides reusable auto-configuration for:
 
 - WebMVC response wrapping, `WebContext` building/injection, `@AuthRequired`, and unified auth extension points. HTTP auth interception is business-owned.
-- Morphia-style MongoDB datastores with package mapping and index creation.
+- Morphia-style MongoDB datastores with package mapping and index creation. Atlas disables Morphia discriminator fields by default, so Mongo documents do not depend on Java class names and legacy discriminator fields are ignored when decoding.
 - Redis `RedisTemplate` and `StringRedisTemplate`.
 - gRPC server/client integration with shared auth contracts and metadata keys; inbound and outbound auth interceptors are declared by the consuming app.
 

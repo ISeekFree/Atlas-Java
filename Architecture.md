@@ -92,6 +92,7 @@ MongoDB:
 - `MorphiaDatastoreRegistry` owns datastore-name to Morphia `Datastore` lookup and tracks which cluster each datastore belongs to.
 - Every configured datastore is also exposed as a Spring bean whose bean name is the datastore name, allowing constructor injection with `@Qualifier("<datastore-name>")`.
 - Each datastore maps its entity packages before `ensureIndexes()` is called, so Morphia annotations create or reconcile indexes in the correct database during startup.
+- Atlas registers `NoDiscriminatorMorphiaConvention` through Morphia's `ServiceLoader` for every datastore. New documents omit `_t` and `className`, and legacy discriminator fields are ignored during decoding. Collection names and business fields remain the persistence contract.
 - If one entity class is mapped by multiple datastores, callers must use named datastore APIs such as `find(name, type)` or `save(name, entity)`.
 - `MongoCrudService<T>` is a base class for common Morphia CRUD operations and can bind to a named datastore by overriding `datastoreName()`.
 
